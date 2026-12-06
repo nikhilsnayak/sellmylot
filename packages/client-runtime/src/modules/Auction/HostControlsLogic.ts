@@ -3,12 +3,10 @@ import { AuctionId } from '@sellmylot/contracts/modules/Auction/Schemas';
 import { Effect, Schema } from 'effect';
 import { Command, Component, UiSchema, UiStruct } from 'effect/ui';
 
-import {
-  AppRpcClient,
-  RequestError,
-  requestErrorMessage,
-  withRequestPolicy,
-} from '../../AppRpcClient.ts';
+import { RequestError, requestErrorMessage } from '#lib/rpc/RequestError.ts';
+import { withRequestPolicy } from '#lib/rpc/RequestPolicy.ts';
+
+import { AppRpcClient } from '../../AppRpcClient.ts';
 
 export const StartAuctionFailure = Schema.Union([StartAuctionError, RequestError]);
 export type StartAuctionFailure = typeof StartAuctionFailure.Type;

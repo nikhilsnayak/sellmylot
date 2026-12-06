@@ -29,6 +29,9 @@ src/
 
 - A module holds all of its package's code for its domain, pages included.
 - Put a file in `lib/` only if it would make sense in an app with different domains.
+- An entry point or wiring file holds only its own composition. Code that knows no domain and that
+  other files import goes in `lib/`: `RequestError` and the request policy live in client-runtime's
+  `lib/rpc/`, not in `AppRpcClient.ts`.
 - Contracts splits `lib/` by role, as it splits a module: `Errors.ts`, `Middleware.ts`. The other
   packages group `lib/` by concern once it has more than one file (`lib/db/`, `lib/rpc/`).
 - Name each file after its job (`Rpcs.ts`, `Handlers.ts`, `Queries.ts`) or its main export
@@ -69,8 +72,8 @@ packages/infra/src/
   RpcForwarder.ts              each client website's Worker: forwards /rpc to the backend binding
 
 packages/client-runtime/src/
-  AppRpcClient.ts              the RPC client, its request policy, request errors
-  lib/                         helpers that know no domain (Base64Url)
+  AppRpcClient.ts              the RPC client
+  lib/                         rpc/ (request errors and request policy), other helpers that know no domain
   modules/<Domain>/
     Queries.ts                 Query services, shared by every component that reads or writes them
     Format.ts                  how the domain's values read on screen

@@ -1,4 +1,4 @@
-import { requestErrorMessage } from '@sellmylot/client-runtime/AppRpcClient';
+import { requestErrorMessage } from '@sellmylot/client-runtime/lib/rpc/RequestError';
 import {
   AuctionPageLayer,
   AuctionPageLogic,

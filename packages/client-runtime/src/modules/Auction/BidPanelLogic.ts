@@ -12,13 +12,10 @@ import { SecureRandom } from 'effect/crypto';
 import { Command, Component, UiSchema } from 'effect/ui';
 
 import { encodeBase64Url } from '#lib/Base64Url.ts';
+import { RequestError, requestErrorMessage } from '#lib/rpc/RequestError.ts';
+import { withRequestPolicy } from '#lib/rpc/RequestPolicy.ts';
 
-import {
-  AppRpcClient,
-  RequestError,
-  requestErrorMessage,
-  withRequestPolicy,
-} from '../../AppRpcClient.ts';
+import { AppRpcClient } from '../../AppRpcClient.ts';
 import { formatRupees } from './Format.ts';
 
 export const PlaceBidFailure = Schema.Union([PlaceBidError, RequestError]);

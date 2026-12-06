@@ -3,7 +3,7 @@ import { Effect, Fiber, Option, Ref, Stream } from 'effect';
 import { RpcClientError } from 'effect/rpc';
 import { TestClock } from 'effect/testing';
 
-import { withRequestPolicy, withStreamPolicy } from './AppRpcClient.ts';
+import { withRequestPolicy, withStreamPolicy } from './RequestPolicy.ts';
 
 const lostConnection = new RpcClientError.RpcClientError({
   reason: new RpcClientError.RpcClientDefect({ message: 'lost', cause: null }),

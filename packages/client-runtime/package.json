@@ -9,6 +9,7 @@
   },
   "exports": {
     "./AppRpcClient": "./src/AppRpcClient.ts",
+    "./lib/*": "./src/lib/*.ts",
     "./modules/*": "./src/modules/*.ts"
   },
   "scripts": {

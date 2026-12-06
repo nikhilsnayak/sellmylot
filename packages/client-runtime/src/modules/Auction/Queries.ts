@@ -3,7 +3,10 @@ import { AuctionId, AuctionView } from '@sellmylot/contracts/modules/Auction/Sch
 import { Effect, Option, Schema, Stream } from 'effect';
 import { Query } from 'effect/ui';
 
-import { AppRpcClient, RequestError, withStreamPolicy } from '../../AppRpcClient.ts';
+import { RequestError } from '#lib/rpc/RequestError.ts';
+import { withStreamPolicy } from '#lib/rpc/RequestPolicy.ts';
+
+import { AppRpcClient } from '../../AppRpcClient.ts';
 
 export const WatchedAuction = Schema.TaggedUnion({
   Connected: { view: AuctionView },

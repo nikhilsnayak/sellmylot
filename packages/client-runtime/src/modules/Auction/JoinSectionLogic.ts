@@ -3,12 +3,10 @@ import { AuctionId, BidderName } from '@sellmylot/contracts/modules/Auction/Sche
 import { Effect, Option, Schema, SchemaTransformation } from 'effect';
 import { Command, Component, UiSchema, UiStruct, Validation } from 'effect/ui';
 
-import {
-  AppRpcClient,
-  RequestError,
-  requestErrorMessage,
-  withRequestPolicy,
-} from '../../AppRpcClient.ts';
+import { RequestError, requestErrorMessage } from '#lib/rpc/RequestError.ts';
+import { withRequestPolicy } from '#lib/rpc/RequestPolicy.ts';
+
+import { AppRpcClient } from '../../AppRpcClient.ts';
 
 const NameInput = Schema.Trim.pipe(
   Schema.decodeTo(
