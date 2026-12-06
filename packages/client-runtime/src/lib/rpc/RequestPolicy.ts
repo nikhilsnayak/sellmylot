@@ -1,16 +1,20 @@
 import { Effect, Option, Predicate, Schedule, Stream } from 'effect';
 import { RpcClientError } from 'effect/rpc';
 
-const requestTimeout = '10 seconds';
-
-const clientFailure = (message: string, cause: unknown) =>
-  new RpcClientError.RpcClientError({
-    reason: new RpcClientError.RpcClientDefect({ message, cause }),
-  });
+import { timeoutError } from './RequestError.ts';
 
 const unreadableResponse = (defect: unknown) =>
   Effect.logError(defect).pipe(
-    Effect.andThen(Effect.fail(clientFailure('The response could not be read.', defect))),
+    Effect.andThen(
+      Effect.fail(
+        new RpcClientError.RpcClientError({
+          reason: new RpcClientError.RpcClientDefect({
+            message: 'The response could not be read.',
+            cause: defect,
+          }),
+        }),
+      ),
+    ),
   );
 
 const isTransient = (error: unknown) =>
@@ -18,17 +22,15 @@ const isTransient = (error: unknown) =>
 
 export const withRequestPolicy = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
   effect.pipe(
-    Effect.timeoutOrElse({
-      duration: requestTimeout,
-      orElse: () => Effect.fail(clientFailure('The server did not answer in time.', null)),
-    }),
+    Effect.timeoutOrElse({ duration: '5 seconds', orElse: () => Effect.fail(timeoutError()) }),
     Effect.catchDefect(unreadableResponse),
     Effect.retry(($) =>
-      $(Schedule.exponential('250 millis')).pipe(
+      $(Schedule.exponential('250 millis').pipe(Schedule.jittered)).pipe(
         Schedule.upTo({ times: 3 }),
         Schedule.while(({ input }) => isTransient(input)),
       ),
     ),
+    Effect.timeoutOrElse({ duration: '15 seconds', orElse: () => Effect.fail(timeoutError()) }),
   );
 
 export const withStreamPolicy = <A, E, R>(stream: Stream.Stream<A, E, R>) =>
