@@ -73,6 +73,7 @@ packages/infra/src/
 
 packages/client-runtime/src/
   AppRpcClient.ts              the RPC client
+  AppRpcTestClient.ts          an in-memory RPC client for tests
   lib/                         rpc/ (request errors and request policy), other helpers that know no domain
   modules/<Domain>/
     Queries.ts                 Query services, shared by every component that reads or writes them

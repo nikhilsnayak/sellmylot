@@ -1,20 +1,15 @@
 import { assert, describe, it } from '@effect/vitest';
-import { AppRpcs } from '@sellmylot/contracts/AppRpcs';
 import { InternalServerError } from '@sellmylot/contracts/lib/Errors';
-import { RpcDefectBoundaryMiddleware } from '@sellmylot/contracts/lib/Middleware';
 import { AuctionIdTaken } from '@sellmylot/contracts/modules/Auction/Errors';
-import { AuctionRpcs } from '@sellmylot/contracts/modules/Auction/Rpcs';
 import { AuctionId, AuctionView } from '@sellmylot/contracts/modules/Auction/Schemas';
-import { CurrentSession, SessionMiddleware } from '@sellmylot/contracts/modules/Session/Middleware';
-import { SessionDigest } from '@sellmylot/contracts/modules/Session/Schemas';
-import { Effect, Fiber, Layer, Stream } from 'effect';
+import { Effect, Fiber, Layer } from 'effect';
 import { SecureRandom } from 'effect/crypto';
-import { RpcTest } from 'effect/rpc';
 import { TestClock } from 'effect/testing';
 import { Renderer } from 'effect/ui';
 import { Story, TestQuery } from 'effect/ui/testing';
 
 import { AppRpcClient } from '../../AppRpcClient.ts';
+import { appRpcTestClient } from '../../AppRpcTestClient.ts';
 import {
   AuctionForm,
   CreateAuction,
@@ -116,33 +111,10 @@ describe('CreateAuctionPageLogic', () => {
   );
 });
 
-const session = SessionDigest.make('s'.repeat(43));
-
-const serverLayer = (
-  create: (auctionId: AuctionId) => Effect.Effect<AuctionView, AuctionIdTaken>,
-) =>
-  Layer.mergeAll(
-    AuctionRpcs.toLayer({
-      'Auction.Create': ({ auctionId }) => create(auctionId),
-      'Auction.Watch': () => Stream.die('unused'),
-      'Auction.Join': () => Effect.die('unused'),
-      'Auction.Start': () => Effect.die('unused'),
-      'Auction.Bid': () => Effect.die('unused'),
-    }),
-    Layer.succeed(
-      SessionMiddleware,
-      SessionMiddleware.of((effect) => effect.pipe(Effect.provideService(CurrentSession, session))),
-    ),
-    Layer.succeed(
-      RpcDefectBoundaryMiddleware,
-      RpcDefectBoundaryMiddleware.of((effect) =>
-        effect.pipe(Effect.catchDefect(() => Effect.fail(new InternalServerError({ errorId })))),
-      ),
-    ),
-  );
-
 const createAuction = (
-  create: (auctionId: AuctionId) => Effect.Effect<AuctionView, AuctionIdTaken>,
+  create: (
+    auctionId: AuctionId,
+  ) => Effect.Effect<AuctionView, AuctionIdTaken | InternalServerError>,
 ) =>
   Effect.gen(function* () {
     const run = yield* CreateAuction;
@@ -151,8 +123,13 @@ const createAuction = (
     Effect.provide(
       Layer.mergeAll(
         CreateAuction.layer.pipe(
-          Layer.provide(Layer.effect(AppRpcClient, RpcTest.makeClient(AppRpcs))),
-          Layer.provide([serverLayer(create), SecureRandom.layerWebCrypto]),
+          Layer.provide(
+            Layer.effect(
+              AppRpcClient,
+              appRpcTestClient({ 'Auction.Create': ({ auctionId }) => create(auctionId) }),
+            ),
+          ),
+          Layer.provide(SecureRandom.layerWebCrypto),
         ),
         TestQuery.layer(),
         Layer.succeed(Renderer.Refs, { lookup: () => Effect.succeedNone }),
@@ -169,7 +146,7 @@ describe('CreateAuction', () => {
           Effect.suspend(() => {
             attempts.push(auctionId);
             return attempts.length === 1
-              ? Effect.die('storage unavailable')
+              ? Effect.fail(new InternalServerError({ errorId }))
               : Effect.succeed({ ...waitingAuction(), auctionId });
           }),
         ),
