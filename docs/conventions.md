@@ -54,15 +54,19 @@ packages/contracts/src/
     Middleware.ts              RPC middleware the domain defines, and the services it provides
 
 apps/backend/
-  Backend.ts                   entry point: the Worker, the cluster, the entities, WEB_ORIGIN
+  Backend.ts                   entry point: the backend Worker, the cluster, the entities, logging
   src/
-    AppLayer.ts                entry point: RPC server, middleware, routes, CORS for WEB_ORIGIN
-    lib/                       db/, rpc/, http/, cluster/
+    AppLayer.ts                entry point: RPC server, middleware
+    lib/                       db/, rpc/, cluster/
     modules/<Domain>/
       <Entity>.ts              a Cluster entity, its state and <Entity>Layer (Auction.ts)
       Handlers.ts              <Domain>HandlersLayer for <Domain>Rpcs
       Migrations.ts            the entity's SQLite migrations
       <Name>Middleware.ts      <Name>MiddlewareLayer for a contracts middleware
+
+packages/infra/src/
+  Compatibility.ts             the Workers compatibility date every Worker shares
+  RpcForwarder.ts              each client website's Worker: forwards /rpc to the backend binding
 
 packages/client-runtime/src/
   AppRpcClient.ts              the RPC client, its request policy, request errors
@@ -74,7 +78,6 @@ packages/client-runtime/src/
     Fixtures.ts
 
 apps/web/
-  Web.ts                       Alchemy resource
   src/
     Main.ts                    entry point: mounts App, provides platform layers
     App.ts                     entry point and composition root: routes to pages, app-wide services
@@ -90,8 +93,12 @@ Create a file only when the module has that job. For example, `Session` has no `
 
 ## Dependencies
 
-- Contracts imports no workspace package. Backend and client-runtime import contracts. Web imports
-  client-runtime and contracts, and `Web.ts` imports `Backend.ts` to bind the backend Worker.
+- Contracts imports no workspace package. Backend, client-runtime and infra import contracts. Web
+  imports client-runtime and contracts. Backend imports infra. Web and backend never import each
+  other, and web never imports infra.
+- `alchemy.run.ts` is the one stack: it imports the backend Worker, which has no public URL, and
+  declares each client website, which binds it as `BACKEND` and runs infra's `RpcForwarder.ts`.
+  The forwarder sends `/rpc` to that binding, so every client calls the backend on its own origin.
 - A module may import `lib/`; `lib/` never imports a module.
 - There are no barrel files (`index.ts`). Every import names the file that defines what it imports,
   so a reader sees where each name comes from and an import never pulls in a whole module.
@@ -105,12 +112,12 @@ Create a file only when the module has that job. For example, `Session` has no `
 **A unit provides the domain layers it uses, in the file that defines it. Entry points compose units
 and provide only platform layers.**
 
-| Package        | Where domain layers are provided                                                                                                                      | What entry points provide                                                                                                                                                             |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| contracts      | Defines no layers.                                                                                                                                    | none                                                                                                                                                                                  |
-| client-runtime | Defines them: each `<Component>Logic.ts` exports `<Component>Layer`, which merges the layers of its Commands and Queries. It provides nothing itself. | none                                                                                                                                                                                  |
-| web            | Each component with Commands or Queries, with `Component.provide`: its `<Component>Layer`, and the web implementation of any host Command it runs.    | `Main.ts`: router, HTTP client, RPC client, secure random. `App.ts`: stateful app-wide services.                                                                                      |
-| backend        | `Handlers.ts`, `<Entity>.ts` and middleware files close over any domain service they use with `Layer.provide`.                                        | `AppLayer.ts`: RPC server and protocol, serialization, CORS, secure random, digest, health route. `Backend.ts`: cluster, entities, SQL client options, `WebOrigin` from `WEB_ORIGIN`. |
+| Package        | Where domain layers are provided                                                                                                                      | What entry points provide                                                                                                                              |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| contracts      | Defines no layers.                                                                                                                                    | none                                                                                                                                                   |
+| client-runtime | Defines them: each `<Component>Logic.ts` exports `<Component>Layer`, which merges the layers of its Commands and Queries. It provides nothing itself. | none                                                                                                                                                   |
+| web            | Each component with Commands or Queries, with `Component.provide`: its `<Component>Layer`, and the web implementation of any host Command it runs.    | `Main.ts`: router, HTTP client, RPC client, secure random. `App.ts`: stateful app-wide services.                                                       |
+| backend        | `Handlers.ts`, `<Entity>.ts` and middleware files close over any domain service they use with `Layer.provide`.                                        | `AppLayer.ts`: RPC server and protocol, serialization, secure random, digest. `Backend.ts`: cluster, entities, SQL client options, logging, telemetry. |
 
 - A component exports one name: the provided component. There is no bare twin such as
   `AuctionPageNoDeps`.

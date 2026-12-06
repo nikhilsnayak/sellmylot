@@ -5,15 +5,19 @@
   "type": "module",
   "scripts": {
     "prepare": "vp config && effect-tsgo patch --typescript --oxlint --tsrs",
-    "ready": "vp check --deny-warnings && vp run -r test && vp run -r build",
+    "ready": "vp check --deny-warnings && vp run -r test",
     "vendor:sync": "node scripts/sync-vendor.ts",
-    "dev": "WEB_ORIGIN=http://localhost:5173 alchemy dev --stage development",
+    "dev": "LOG_FORMAT=pretty alchemy dev --stage development",
     "deploy": "alchemy deploy --stage production"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:",
+    "@alchemy.run/frontend-frameworks": "catalog:",
     "@effect/platform-node": "catalog:",
     "@effect/tsgo": "catalog:",
+    "@sellmylot/backend": "workspace:*",
+    "@sellmylot/contracts": "workspace:*",
+    "@sellmylot/infra": "workspace:*",
     "@sellmylot/oxlint-plugin": "workspace:*",
     "@types/node": "catalog:",
     "alchemy": "catalog:",

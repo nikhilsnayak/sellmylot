@@ -1,11 +1,8 @@
-import { UnknownClient } from '@sellmylot/contracts/modules/Session/Errors';
 import { CurrentSession, SessionMiddleware } from '@sellmylot/contracts/modules/Session/Middleware';
 import { SessionDigest, SessionId } from '@sellmylot/contracts/modules/Session/Schemas';
 import { Duration, Effect, Layer, Option, Schema } from 'effect';
 import { Digest, SecureRandom } from 'effect/crypto';
 import { HttpEffect, HttpServerRequest, HttpServerResponse } from 'effect/http';
-
-import { WebOrigin } from '#lib/http/WebOrigin.ts';
 
 export const sessionCookieName = '__Host-session';
 
@@ -17,16 +14,12 @@ export const SessionMiddlewareLayer = Layer.effect(
   Effect.gen(function* () {
     const random = yield* SecureRandom.SecureRandom;
     const digest = yield* Digest.Digest;
-    const webOrigin = yield* WebOrigin;
 
     return SessionMiddleware.of(
       Effect.fnUntraced(function* (effect) {
         const request = yield* Effect.serviceOption(HttpServerRequest.HttpServerRequest);
         if (Option.isNone(request)) {
           return yield* Effect.die(new Error('SessionMiddleware requires an HTTP request.'));
-        }
-        if (request.value.headers.origin !== webOrigin) {
-          return yield* new UnknownClient();
         }
 
         const sessionId = yield* Option.match(

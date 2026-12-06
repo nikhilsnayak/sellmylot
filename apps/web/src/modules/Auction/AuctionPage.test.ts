@@ -2,14 +2,16 @@ import { describe, it } from '@effect/vitest';
 import { ReloadPage } from '@sellmylot/client-runtime/modules/Auction/AuctionPageLogic';
 import { auctionId, openAuction, ravi } from '@sellmylot/client-runtime/modules/Auction/Fixtures';
 import { WatchedAuction } from '@sellmylot/client-runtime/modules/Auction/Queries';
+import { InternalServerError } from '@sellmylot/contracts/lib/Errors';
 import { AuctionNotFound } from '@sellmylot/contracts/modules/Auction/Errors';
 import { AuctionRole } from '@sellmylot/contracts/modules/Auction/Schemas';
-import { UnknownClient } from '@sellmylot/contracts/modules/Session/Errors';
 import { Effect } from 'effect';
 import { HtmlLocator, HtmlScene } from 'effect/ui/html/testing';
 import { Locator } from 'effect/ui/testing';
 
 import { AuctionPage } from './AuctionPage.ts';
+
+const serverError = new InternalServerError({ errorId: '0b8f3c1e-6a2d-4f5b-9c7e-1d2a3b4c5d6e' });
 
 const bidder = AuctionRole.cases.Bidder.make({ bidderId: ravi });
 
@@ -27,7 +29,7 @@ describe('AuctionPage', () => {
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(AuctionPage, { auctionId });
       s.loaded('auction', WatchedAuction.cases.Connected.make({ view: openAuction(bidder) }))
-        .loadFailed('auction', new UnknownClient())
+        .loadFailed('auction', serverError)
         .expect(HtmlLocator.role('alert'))
         .toHaveText('Live updates stopped. Reload to rejoin the auction.Reload')
         .click(HtmlLocator.role('button', { name: 'Reload' }))
@@ -59,8 +61,8 @@ describe('AuctionPage', () => {
   it.effect('explains a load the client cannot recover from and offers a reload', () =>
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(AuctionPage, { auctionId });
-      s.loadFailed('auction', new UnknownClient())
-        .expect(Locator.text("This app isn't allowed to reach the server."))
+      s.loadFailed('auction', serverError)
+        .expect(Locator.text(`Something went wrong on our side. Reference ${serverError.errorId}.`))
         .toExist()
         .click(HtmlLocator.role('button', { name: 'Reload' }))
         .expectExact(ReloadPage);
@@ -72,7 +74,7 @@ describe('AuctionPage', () => {
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(AuctionPage, { auctionId });
       s.loaded('auction', WatchedAuction.cases.Unreachable.make({}))
-        .loadFailed('auction', new UnknownClient())
+        .loadFailed('auction', serverError)
         .expect(HtmlLocator.role('heading', { name: "Couldn't load this auction" }))
         .toExist();
     }),

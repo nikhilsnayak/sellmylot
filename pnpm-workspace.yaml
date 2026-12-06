@@ -7,6 +7,8 @@ catalogMode: prefer
 
 catalog:
   '@alchemy.run/cloudflare': 2.0.0-beta.88
+  '@alchemy.run/frontend-frameworks': 2.0.0-beta.88
+  '@cloudflare/workers-types': 5.20261129.1
   '@effect/platform-cloudflare': 4.2.0
   '@effect/platform-node': 4.2.0
   '@effect/sql-sqlite-node': 4.2.0
@@ -25,6 +27,7 @@ catalog:
 overrides:
   vite@*: 'catalog:'
 allowBuilds:
+  esbuild: true
   workerd: true
 minimumReleaseAgeExclude:
   - '@effect/platform-cloudflare@4.2.0'
@@ -39,6 +42,7 @@ minimumReleaseAgeExclude:
   - '@alchemy.run/cloudflare-runtime@2.0.0-beta.88'
   - '@alchemy.run/cloudflare@2.0.0-beta.88'
   - '@alchemy.run/docker@2.0.0-beta.88'
+  - '@alchemy.run/frontend-frameworks@2.0.0-beta.88'
   - '@alchemy.run/node-utils@2.0.0-beta.88'
   - '@alchemy.run/sql@2.0.0-beta.88'
   - '@distilled.cloud/acme@1.0.0-rc.23'

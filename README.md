@@ -4,7 +4,7 @@
 
 Create an auction, share the link, and everyone bids live. The highest bid wins when the clock runs out, and a bid in the last 10 seconds sets the clock back to 10 seconds.
 
-Try it at [sellmylot-web.nikhilsnayak.workers.dev](https://sellmylot-web.nikhilsnayak.workers.dev).
+Try it at [sellmylot.nikhilsnayak.workers.dev](https://sellmylot.nikhilsnayak.workers.dev).
 
 https://github.com/user-attachments/assets/1eda9c56-6ba6-47b2-818f-cdb1e7d4bf3d
 
@@ -39,15 +39,15 @@ pnpm dev
 
 The pinned Effect sources under `vendor/` are reference material. Run `pnpm vendor:sync all` from a clean checkout to update them.
 
-Open [localhost:5173](http://localhost:5173). The backend listens on port `1337`.
+Open [localhost:5173](http://localhost:5173). Vite serves the app with hot reload, and the web app's Worker forwards requests to `/rpc` to the backend Worker.
 
 ## Deployment
 
-Run `pnpm run ready` to check formatting and types, lint the code, run tests, and build the app. Before your first deployment, connect your Cloudflare account to the default Alchemy profile.
+Run `pnpm run ready` to check formatting and types, lint the code, and run tests. Alchemy builds the app in `pnpm dev` and `pnpm deploy`. Before your first deployment, connect your Cloudflare account to the default Alchemy profile.
 
 ```sh
 pnpm exec alchemy profile
-WEB_ORIGIN=https://sellmylot-web.<account>.workers.dev pnpm deploy
+pnpm deploy
 ```
 
-`WEB_ORIGIN` is the web app's origin, the only one the backend accepts requests from. The Workers are named `sellmylot-web` and `sellmylot-backend`, so the web app's URL is known before the first deploy; `<account>` is your `workers.dev` subdomain. Deploying without `WEB_ORIGIN` stops with a configuration error. Pass it on every deploy, and change it when the web app moves to a custom domain.
+The backend deploys as a private Worker. The web app's Worker forwards `/rpc` to it through a service binding, so the browser calls the API on the app's own origin and needs no CORS setup. Logs are pretty in `pnpm dev` and JSON when deployed.

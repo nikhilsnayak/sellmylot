@@ -8,7 +8,6 @@
     "#theme/*": "./src/theme/*"
   },
   "scripts": {
-    "build": "tsc && vp build",
     "test": "vp test"
   },
   "dependencies": {
@@ -19,12 +18,9 @@
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@alchemy.run/cloudflare": "catalog:",
     "@effect/ui-devtools": "catalog:",
     "@effect/vitest": "catalog:",
-    "@sellmylot/backend": "workspace:*",
     "@stylexjs/unplugin": "catalog:",
-    "alchemy": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"

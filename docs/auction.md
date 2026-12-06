@@ -34,9 +34,9 @@ SellMyLot only runs the bidding. It takes no payments, applies no jurisdiction�
 
 ## Auction contract
 
-Clients call Effect RPC at `/rpc` on the backend Worker in `apps/backend`. The Worker resolves the caller from the private session and calls an `Auction` entity. Each auction ID addresses one entity backed by its own Durable Object SQLite.
+Clients call Effect RPC at `/rpc` on their own origin. The web app's Worker forwards it through a service binding to the private backend Worker in `apps/backend`. The Worker resolves the caller from the private session and calls an `Auction` entity. Each auction ID addresses one entity backed by its own Durable Object SQLite.
 
-Browsers carry the session in a `__Host-` prefixed, HttpOnly, Secure, `SameSite=Lax` cookie. The backend accepts an RPC only when its `Origin` is the web app’s origin, set per stage in `WEB_ORIGIN`, and fails it with `UnknownClient` otherwise; CORS allows that origin. The web app and backend are separate Workers, so hosted stages must put them on the same site: both on the account’s `workers.dev` subdomain, or both under one custom domain. The backend never stores the session ID: it hashes it with SHA-256 into a session digest, and the entity identifies callers by that digest.
+Browsers carry the session in a `__Host-` prefixed, HttpOnly, Secure, `SameSite=Lax` cookie. The browser calls the API on the app’s own origin, so the backend needs no CORS. The backend never stores the session ID: it hashes it with SHA-256 into a session digest, and the entity identifies callers by that digest.
 
 | RPC      | Browser input                  | Entity input                 | Domain errors                                                                                   |
 | -------- | ------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- |

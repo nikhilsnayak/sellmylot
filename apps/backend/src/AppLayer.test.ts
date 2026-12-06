@@ -7,21 +7,18 @@ import { HttpEffect } from 'effect/http';
 import { SqlClient } from 'effect/sql';
 
 import { snakeCaseColumns } from '#lib/db/ColumnNames.ts';
-import { WebOrigin } from '#lib/http/WebOrigin.ts';
 import { AuctionLayer } from '#modules/Auction/Auction.ts';
 import { sessionCookieName } from '#modules/Session/SessionMiddleware.ts';
 
 import { HttpApp } from './AppLayer.ts';
 
-const webOrigin = 'http://localhost:5173';
-
-const callRpc = (tag: string, payload: unknown, headers: Record<string, string>) =>
+const callRpc = (tag: string, payload: unknown, headers: Record<string, string> = {}) =>
   Effect.gen(function* () {
     const app = yield* HttpApp;
     const handler = HttpEffect.toWebHandler(app);
     const web = yield* Effect.promise(() =>
       handler(
-        new Request('http://localhost:1337/rpc', {
+        new Request('https://app.test/rpc', {
           method: 'POST',
           headers: { 'content-type': 'application/ndjson', ...headers },
           body: `${JSON.stringify({ _tag: 'Request', id: '1', tag, payload, headers: [] })}\n`,
@@ -32,7 +29,7 @@ const callRpc = (tag: string, payload: unknown, headers: Record<string, string>)
     return { setCookie: web.headers.get('set-cookie'), body };
   });
 
-const callStart = (headers: Record<string, string>) =>
+const callStart = (headers: Record<string, string> = {}) =>
   callRpc('Auction.Start', { auctionId: 'r'.repeat(22) }, headers);
 
 const sessionFrom = (setCookie: string | null) => {
@@ -50,13 +47,12 @@ const AuctionSqlite = Layer.effect(
 const TestLayer = Layer.merge(HttpApp.layer, AuctionLayer).pipe(
   Layer.provide(TestRunner.layer),
   Layer.provide(AuctionSqlite),
-  Layer.provide(Layer.succeed(WebOrigin, webOrigin)),
 );
 
 describe('Sessions over HTTP', () => {
   it.effect('issues an HttpOnly session cookie on the first request', () =>
     Effect.gen(function* () {
-      const { setCookie } = yield* callStart({ origin: webOrigin });
+      const { setCookie } = yield* callStart();
       const sessionId = sessionFrom(setCookie);
       assert.strictEqual(sessionId.length, 43);
       assert.include(setCookie, 'HttpOnly');
@@ -68,10 +64,9 @@ describe('Sessions over HTTP', () => {
 
   it.effect('keeps an existing session', () =>
     Effect.gen(function* () {
-      const first = yield* callStart({ origin: webOrigin });
+      const first = yield* callStart();
       const sessionId = sessionFrom(first.setCookie);
       const second = yield* callStart({
-        origin: webOrigin,
         cookie: `${sessionCookieName}=${sessionId}`,
       });
       assert.strictEqual(sessionFrom(second.setCookie), sessionId);
@@ -81,18 +76,9 @@ describe('Sessions over HTTP', () => {
   it.effect('replaces a malformed session cookie', () =>
     Effect.gen(function* () {
       const { setCookie } = yield* callStart({
-        origin: webOrigin,
         cookie: `${sessionCookieName}=forged`,
       });
       assert.notStrictEqual(sessionFrom(setCookie), 'forged');
-    }).pipe(Effect.provide(TestLayer)),
-  );
-
-  it.effect('rejects an unknown origin without a cookie', () =>
-    Effect.gen(function* () {
-      const { setCookie, body } = yield* callStart({ origin: 'https://evil.example' });
-      assert.isNull(setCookie);
-      assert.include(body, 'UnknownClient');
     }).pipe(Effect.provide(TestLayer)),
   );
 });
@@ -105,8 +91,8 @@ describe('A waiting auction over HTTP', () => {
   };
 
   const signIn = Effect.gen(function* () {
-    const { setCookie } = yield* callStart({ origin: webOrigin });
-    return { origin: webOrigin, cookie: `${sessionCookieName}=${sessionFrom(setCookie)}` };
+    const { setCookie } = yield* callStart();
+    return { cookie: `${sessionCookieName}=${sessionFrom(setCookie)}` };
   });
 
   const roleIn = (body: string) => /"role":\{"_tag":"(\w+)"/.exec(body)?.[1];
