@@ -21,7 +21,8 @@ Verified locally under `pnpm dev` on branch `spike/live-room`. A volatile entity
 - The room keeps its state in memory and reloads it from SQLite after each write. Each watcher builds its own view from that state, and wakes at the deadline to announce the close.
 - WebSockets were considered and rejected. Effect's Worker request cannot upgrade a connection, and the adapter's Durable Object class has no WebSocket handlers ([#11471](https://github.com/Effect-TS/effect/issues/11471)). A socket would replace only the browser-to-Worker hop and need custom glue.
 - A watcher keeps the room's Durable Object from hibernating.
-- Not yet verified when deployed: the Cloudflare edge likely closes responses idle for about 100 seconds. The backend sends a view every 25 seconds as a keep-alive, and the client resubscribes after 40 seconds of silence.
+- The Cloudflare edge likely closes responses idle for about 100 seconds, so the backend sends a view every 25 seconds as a keep-alive, and the client resubscribes after 40 seconds of silence. On the deployed app on 2026-12-06, a script speaking the NDJSON RPC protocol directly held a `Watch` on a quiet auction for 3 minutes: it received a view every 25 seconds, and the edge did not close it; the script ended it. Because the keep-alive left no idle gap, neither the edge's idle limit nor the client's resubscribe was exercised on the deployed app.
+- On the same day, five `Create` calls on the deployed app, each starting a new auction's Durable Object, took 0.5 to 0.9 seconds, well inside the client's 5-second attempt timeout.
 
 ## Adapter patch
 
