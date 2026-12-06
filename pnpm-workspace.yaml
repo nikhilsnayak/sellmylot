@@ -29,47 +29,5 @@ overrides:
 allowBuilds:
   esbuild: true
   workerd: true
-minimumReleaseAgeExclude:
-  - '@effect/platform-cloudflare@4.2.0'
-  - '@effect/platform-node-shared@4.2.0'
-  - '@effect/platform-node@4.2.0'
-  - '@effect/sql-sqlite-node@4.2.0'
-  - '@effect/ui-devtools@4.2.0'
-  - '@effect/vitest@4.2.0'
-  - effect@4.2.0
-  - '@effect/sql-sqlite-do@4.2.0'
-  - '@alchemy.run/acme@2.0.0-beta.88'
-  - '@alchemy.run/cloudflare-runtime@2.0.0-beta.88'
-  - '@alchemy.run/cloudflare@2.0.0-beta.88'
-  - '@alchemy.run/docker@2.0.0-beta.88'
-  - '@alchemy.run/frontend-frameworks@2.0.0-beta.88'
-  - '@alchemy.run/node-utils@2.0.0-beta.88'
-  - '@alchemy.run/sql@2.0.0-beta.88'
-  - '@distilled.cloud/acme@1.0.0-rc.23'
-  - '@distilled.cloud/aws4signer@1.0.0-rc.23'
-  - '@distilled.cloud/aws@1.0.0-rc.23'
-  - '@distilled.cloud/cloudflare@1.0.0-rc.23'
-  - '@distilled.cloud/core@1.0.0-rc.23'
-  - '@distilled.cloud/iceberg@1.0.0-rc.23'
-  - '@distilled.cloud/s3@1.0.0-rc.23'
-  - alchemy@2.0.0-beta.88
-  - '@effect/tsgo-darwin-arm64@0.74.3'
-  - '@effect/tsgo-darwin-x64@0.74.3'
-  - '@effect/tsgo-linux-arm64@0.74.3'
-  - '@effect/tsgo-linux-arm@0.74.3'
-  - '@effect/tsgo-linux-x64@0.74.3'
-  - '@effect/tsgo-win32-arm64@0.74.3'
-  - '@effect/tsgo-win32-x64@0.74.3'
-  - '@effect/tsgo@0.74.3'
-  - '@voidzero-dev/vite-plus-core@8.4.0'
-  - '@voidzero-dev/vite-plus-darwin-arm64@1.9.0'
-  - '@voidzero-dev/vite-plus-darwin-x64@1.9.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.9.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.9.0'
-  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.9.0'
-  - '@voidzero-dev/vite-plus-linux-x64-musl@1.9.0'
-  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.9.0'
-  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0'
-  - vite-plus@1.9.0
 patchedDependencies:
   '@effect/platform-cloudflare@4.2.0': patches/@effect__platform-cloudflare@4.2.0.patch
