@@ -26,9 +26,8 @@ Verified locally under `pnpm dev` on branch `spike/live-room`. A volatile entity
 
 ## Adapter patch
 
-`patches/@effect__platform-cloudflare@4.2.0.patch` changes the published adapter in two ways:
+Adapter 4.2.1 ends a non-persisted stream when the caller doesn't acknowledge a chunk in time ([#11472](https://github.com/Effect-TS/effect/issues/11472)). It also takes the `durableObjectSqlClient` option, which the backend uses for snake_case column names ([#11473](https://github.com/Effect-TS/effect/pull/11473)).
 
-- A stream chunk the caller doesn't acknowledge within 10 seconds ends a non-persisted stream. A Worker whose browser disconnected cannot reach the Durable Object to interrupt the `Watch`. Without the timeout, the `Watch` would wait on the acknowledgement for as long as the room stays in memory: its finalizer would not run, and the viewer who left would still count as watching. Local `pnpm dev` never propagates a disconnect, so this is the only cleanup there too. Reported upstream as [#11472](https://github.com/Effect-TS/effect/issues/11472).
-- `durableObjectSqlClient` passes options to each entity's SQL client. The backend uses it for snake_case column names. Proposed upstream in [#11473](https://github.com/Effect-TS/effect/pull/11473).
+`patches/@effect__platform-cloudflare@4.2.1.patch` shortens that acknowledgement timeout from the adapter's fixed 5 minutes to 10 seconds. A Worker whose browser disconnected cannot reach the Durable Object to interrupt the `Watch`. Until the timeout, the `Watch` finalizer does not run, and the viewer who left still counts as watching. Local `pnpm dev` never propagates a disconnect, so this is the only cleanup there too.
 
-The patch edits only `dist/`, the code that runs. Remove each change when an adapter release includes it.
+The patch edits only `dist/`, the code that runs. Remove it if the adapter makes the timeout configurable.

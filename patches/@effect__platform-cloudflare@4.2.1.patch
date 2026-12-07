@@ -1,0 +1,12 @@
+diff --git a/dist/internal/entityRuntime.js b/dist/internal/entityRuntime.js
+--- a/dist/internal/entityRuntime.js
++++ b/dist/internal/entityRuntime.js
+@@ -321,7 +321,7 @@
+     handlerSemaphore
+   };
+ });
+-const streamAckTimeout = "5 minutes";
++const streamAckTimeout = "10 seconds";
+ const success = (requestId, replies) => ({
+   _tag: "Success",
+   requestId,
