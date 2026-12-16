@@ -190,8 +190,8 @@ catalogs:
       specifier: 2.0.0-beta.88
       version: 2.0.0-beta.88
     '@cloudflare/workers-types':
-      specifier: 5.20261203.1
-      version: 5.20261203.1
+      specifier: 5.20261210.1
+      version: 5.20261210.1
     '@effect/platform-cloudflare':
       specifier: 4.2.1
       version: 4.2.1
@@ -250,7 +250,7 @@ importers:
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: 'catalog:'
-        version: 2.0.0-beta.88(04bb84c9ea242a281451e493f5e1e4f0)
+        version: 2.0.0-beta.88(467a98fce87909feccabf33cd94d1f12)
       '@alchemy.run/frontend-frameworks':
         specifier: 'catalog:'
         version: 2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(typescript@7.0.2)
@@ -292,10 +292,10 @@ importers:
     dependencies:
       '@alchemy.run/cloudflare':
         specifier: 'catalog:'
-        version: 2.0.0-beta.88(04bb84c9ea242a281451e493f5e1e4f0)
+        version: 2.0.0-beta.88(467a98fce87909feccabf33cd94d1f12)
       '@effect/platform-cloudflare':
         specifier: 'catalog:'
-        version: 4.2.1(patch_hash=ca62fe6816ce5035a1dfd9e2325ca117d0cd016994a90af495fce05aca0fdcf4)(@alchemy.run/cloudflare@2.0.0-beta.88(04bb84c9ea242a281451e493f5e1e4f0))(effect@4.2.1)
+        version: 4.2.1(patch_hash=ca62fe6816ce5035a1dfd9e2325ca117d0cd016994a90af495fce05aca0fdcf4)(@alchemy.run/cloudflare@2.0.0-beta.88(467a98fce87909feccabf33cd94d1f12))(effect@4.2.1)
       '@sellmylot/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -402,7 +402,7 @@ importers:
     devDependencies:
       '@cloudflare/workers-types':
         specifier: 'catalog:'
-        version: 5.20261203.1
+        version: 5.20261210.1
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -700,8 +700,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@cloudflare/workers-types@5.20261203.1':
-    resolution: {integrity: sha512-eGUKXCBOnUGtTbDp+9KgyGOjVsJzxA3tRVUOy9NPgrBc7r/uI8PVXwigRgO9jVXFlY2lp9UWpyIQKj0pT7wkmQ==}
+  '@cloudflare/workers-types@5.20261210.1':
+    resolution: {integrity: sha512-Vd0mQBI15mjxeXNt8Md6pALkdVQmVoMzN96TEFQscaku8O//kbYFBQI9KDLMPFNZs2sEFutGhwWgYiS0sfgsGg==}
 
   '@distilled.cloud/acme@1.0.0-rc.23':
     resolution: {integrity: sha512-RF3fiPyhl+jZIV3R6AEP94chdd5G0JHJap8E4ammY3/GXzQaH8Jmvl5RU8qMSKjOeU8yYjx/pVr+xwSS8ZRGvw==}
@@ -2619,13 +2619,13 @@ snapshots:
       - proxy-agent
       - typescript
 
-  '@alchemy.run/cloudflare@2.0.0-beta.88(04bb84c9ea242a281451e493f5e1e4f0)':
+  '@alchemy.run/cloudflare@2.0.0-beta.88(467a98fce87909feccabf33cd94d1f12)':
     dependencies:
       '@alchemy.run/acme': 2.0.0-beta.88(alchemy@2.0.0-beta.88(@alchemy.run/frontend-frameworks@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(typescript@7.0.2))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(ws@8.23.1))(effect@4.2.1)
       '@alchemy.run/cloudflare-runtime': 2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(rolldown@1.2.16)(typescript@7.0.2)
       '@alchemy.run/docker': 2.0.0-beta.88(alchemy@2.0.0-beta.88(@alchemy.run/frontend-frameworks@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(typescript@7.0.2))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(ws@8.23.1))(effect@4.2.1)
       '@alchemy.run/sql': 2.0.0-beta.88(alchemy@2.0.0-beta.88(@alchemy.run/frontend-frameworks@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(typescript@7.0.2))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(effect@4.2.1)(ws@8.23.1))(effect@4.2.1)
-      '@cloudflare/workers-types': 5.20261203.1
+      '@cloudflare/workers-types': 5.20261210.1
       '@distilled.cloud/aws': 1.0.0-rc.23(effect@4.2.1)
       '@distilled.cloud/aws4signer': 1.0.0-rc.23(effect@4.2.1)
       '@distilled.cloud/cloudflare': 1.0.0-rc.23(effect@4.2.1)
@@ -2838,7 +2838,7 @@ snapshots:
   '@cloudflare/workerd-windows-64@1.20261117.1':
     optional: true
 
-  '@cloudflare/workers-types@5.20261203.1': {}
+  '@cloudflare/workers-types@5.20261210.1': {}
 
   '@distilled.cloud/acme@1.0.0-rc.23(effect@4.2.1)':
     dependencies:
@@ -2879,13 +2879,13 @@ snapshots:
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
-  '@effect/platform-cloudflare@4.2.1(patch_hash=ca62fe6816ce5035a1dfd9e2325ca117d0cd016994a90af495fce05aca0fdcf4)(@alchemy.run/cloudflare@2.0.0-beta.88(04bb84c9ea242a281451e493f5e1e4f0))(effect@4.2.1)':
+  '@effect/platform-cloudflare@4.2.1(patch_hash=ca62fe6816ce5035a1dfd9e2325ca117d0cd016994a90af495fce05aca0fdcf4)(@alchemy.run/cloudflare@2.0.0-beta.88(467a98fce87909feccabf33cd94d1f12))(effect@4.2.1)':
     dependencies:
-      '@cloudflare/workers-types': 5.20261203.1
+      '@cloudflare/workers-types': 5.20261210.1
       '@effect/sql-sqlite-do': 4.2.1(effect@4.2.1)
       effect: 4.2.1
     optionalDependencies:
-      '@alchemy.run/cloudflare': 2.0.0-beta.88(04bb84c9ea242a281451e493f5e1e4f0)
+      '@alchemy.run/cloudflare': 2.0.0-beta.88(467a98fce87909feccabf33cd94d1f12)
 
   '@effect/platform-node-shared@4.2.1(effect@4.2.1)':
     dependencies:
@@ -2908,7 +2908,7 @@ snapshots:
 
   '@effect/sql-d1@4.2.0(effect@4.2.1)':
     dependencies:
-      '@cloudflare/workers-types': 5.20261203.1
+      '@cloudflare/workers-types': 5.20261210.1
       effect: 4.2.1
 
   '@effect/sql-sqlite-do@4.2.1(effect@4.2.1)':
