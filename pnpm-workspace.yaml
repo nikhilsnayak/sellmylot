@@ -12,7 +12,7 @@ catalog:
   '@effect/platform-cloudflare': 4.2.1
   '@effect/platform-node': 4.2.1
   '@effect/sql-sqlite-node': 4.2.1
-  '@effect/tsgo': 0.76.0
+  '@effect/tsgo': 0.79.0
   '@effect/ui-devtools': 4.2.1
   '@effect/vitest': 4.2.1
   '@fontsource-variable/inter': 5.3.1
@@ -21,7 +21,7 @@ catalog:
   '@types/node': 26.6.11
   alchemy: 2.0.0-beta.88
   effect: 4.2.1
-  typescript: ^7.0.2
+  typescript: ^7.1.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vite-plus: 1.9.0
 overrides:
